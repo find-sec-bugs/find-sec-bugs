@@ -220,8 +220,8 @@ java/util/IdentityHashMap.<init>(Ljava/util/Map;)V:0#1,2
 
 java/util/TreeMap.<init>()V:SAFE
 java/util/TreeMap.<init>(Ljava/util/Comparator;)V:SAFE
-java/util/TreeMap.<init>(Ljava/util/Map;)V:SAFE
-java/util/TreeMap.<init>(Ljava/util/SortedMap;)V:SAFE
+java/util/TreeMap.<init>(Ljava/util/Map;)V:0#1,2
+java/util/TreeMap.<init>(Ljava/util/SortedMap;)V:0#1,2
 
 
 java/util/Dictionary.elements()Ljava/util/Enumeration;:0

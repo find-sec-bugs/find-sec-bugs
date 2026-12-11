@@ -34,6 +34,14 @@ public class WeakMessageDigestAdditionalSig {
         Signature.getInstance("uncommon name", ""); //OK
     }
 
+    public static void weakDigestMoreSigMixedCase() throws NoSuchProviderException, NoSuchAlgorithmException {
+        Signature.getInstance("SHA1WithRSA");
+        Signature.getInstance("SHA1WITHRSA");
+        Signature.getInstance("SHA1WithRSAEncryption", "BC");
+        Signature.getInstance("MD5WithRSA");
+        Signature.getInstance("SHA256WithRSA"); //OK
+    }
+
     static class DummyProvider extends Provider {
 
         protected DummyProvider() {

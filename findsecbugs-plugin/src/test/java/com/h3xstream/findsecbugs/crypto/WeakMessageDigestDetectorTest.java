@@ -179,4 +179,48 @@ public class WeakMessageDigestDetectorTest extends BaseDetectorTest {
                         .build()
         );
     }
+
+    @Test
+    public void detectWeakDigestAdditionalSignaturesMixedCase() throws Exception {
+        //Locate test code
+        String[] files = {
+                getClassFilePath("testcode/crypto/WeakMessageDigestAdditionalSig")
+        };
+
+        //Run the analysis
+        EasyBugReporter reporter = spy(new SecurityReporter());
+        analyze(files, reporter);
+
+        //SHA-1 Assertions
+        for(int line : Arrays.asList(38, 39, 40)) {
+            verify(reporter).doReportBug(
+                    bugDefinition()
+                            .bugType("WEAK_MESSAGE_DIGEST_SHA1")
+                            .inClass("WeakMessageDigestAdditionalSig").inMethod("weakDigestMoreSigMixedCase").atLine(line)
+                            .build()
+            );
+        }
+
+        //MD5 Assertion
+        verify(reporter).doReportBug(
+                bugDefinition()
+                        .bugType("WEAK_MESSAGE_DIGEST_MD5")
+                        .inClass("WeakMessageDigestAdditionalSig").inMethod("weakDigestMoreSigMixedCase").atLine(41)
+                        .build()
+        );
+
+        //SHA-256 is not a weak digest
+        verify(reporter,times(0)).doReportBug(
+                bugDefinition()
+                        .bugType("WEAK_MESSAGE_DIGEST_MD5")
+                        .inClass("WeakMessageDigestAdditionalSig").inMethod("weakDigestMoreSigMixedCase").atLine(42)
+                        .build()
+        );
+        verify(reporter,times(0)).doReportBug(
+                bugDefinition()
+                        .bugType("WEAK_MESSAGE_DIGEST_SHA1")
+                        .inClass("WeakMessageDigestAdditionalSig").inMethod("weakDigestMoreSigMixedCase").atLine(42)
+                        .build()
+        );
+    }
 }

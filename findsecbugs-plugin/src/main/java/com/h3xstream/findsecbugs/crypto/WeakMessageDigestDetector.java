@@ -24,6 +24,8 @@ import edu.umd.cs.findbugs.Priorities;
 import edu.umd.cs.findbugs.bcel.OpcodeStackDetector;
 import org.apache.bcel.Const;
 
+import java.util.Locale;
+
 /**
  * Identifies the use of MD2, MD5 and SHA1 hash function and recommends the
  * use of modern functions.
@@ -97,8 +99,11 @@ public class WeakMessageDigestDetector extends OpcodeStackDetector {
             }
             String algorithm = (String) item.getConstant();
             if (algorithm != null) {
-                int index = algorithm.indexOf("with");
-                algorithm = algorithm.substring(0, index > 0 ? index : 0);
+                //The signature algorithm is formatted "<digest>with<key type>" (eg.: "SHA1withRSA").
+                //The case of the separator varies ("with", "With", "WITH"), so the name is normalized first.
+                String upperCaseAlgorithm = algorithm.toUpperCase(Locale.ROOT);
+                int index = upperCaseAlgorithm.indexOf("WITH");
+                algorithm = upperCaseAlgorithm.substring(0, index > 0 ? index : 0);
                 checkHashFunction(algorithm);
             }
         }

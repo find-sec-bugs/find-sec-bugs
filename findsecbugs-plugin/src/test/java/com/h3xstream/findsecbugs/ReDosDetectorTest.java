@@ -43,6 +43,13 @@ public class ReDosDetectorTest extends BaseDetectorTest {
     }
 
     @Test
+    public void analysePossessivePattern() {
+        RegexRedosAnalyzer analyzer = new RegexRedosAnalyzer();
+        analyzer.analyseRegexString("^g\\s++[a-z]++(\\s++[a-z]++=[^\\s]*+)*+$");
+        assertFalse(analyzer.isVulnerable(), "Possessive quantifiers should not be detected as REDOS");
+    }
+
+    @Test
     public void analyseSuspectPattern() {
         RegexRedosAnalyzer analyzer = new RegexRedosAnalyzer();
         analyzer.analyseRegexString("((a)+)+");

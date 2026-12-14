@@ -61,7 +61,8 @@ public class RegexRedosAnalyzer {
 
             if (isChar(regex, i, CLOSING_CHAR)) {
                 int newLevel = level;
-                if (i + 1 < regex.length() && isChar(regex, i + 1, PLUS_CHAR)) {
+                if (i + 1 < regex.length() && isChar(regex, i + 1, PLUS_CHAR)
+                        && !(i + 2 < regex.length() && regex.charAt(i + 2) == '+')) {
                     newLevel += 1;
                 }
 //                print(level, ">>>>");

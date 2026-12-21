@@ -21,6 +21,8 @@ import com.h3xstream.findbugs.test.BaseDetectorTest;
 import com.h3xstream.findbugs.test.EasyBugReporter;
 import org.testng.annotations.Test;
 
+import java.util.Arrays;
+
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -46,7 +48,18 @@ public class ScriptEngineInjectionTest extends BaseDetectorTest {
                         .build()
         );
 
-        verify(reporter, times(1)).doReportBug(
+        for (String method : Arrays.asList("scriptingWithBindings", "scriptingWithContext", "scriptingCompiled")) {
+            verify(reporter).doReportBug(
+                    bugDefinition()
+                            .bugType("SCRIPT_ENGINE_INJECTION")
+                            .inClass("ScriptEngineSample")
+                            .inMethod(method)
+                            .build()
+            );
+        }
+
+        //Constant scripts must not be reported
+        verify(reporter, times(4)).doReportBug(
                 bugDefinition()
                         .bugType("SCRIPT_ENGINE_INJECTION")
                         .inClass("ScriptEngineSample")

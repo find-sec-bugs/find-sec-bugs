@@ -1,1 +1,4 @@
 javax/script/ScriptEngine.eval(Ljava/lang/String;)Ljava/lang/Object;:0
+javax/script/ScriptEngine.eval(Ljava/lang/String;Ljavax/script/Bindings;)Ljava/lang/Object;:1
+javax/script/ScriptEngine.eval(Ljava/lang/String;Ljavax/script/ScriptContext;)Ljava/lang/Object;:1
+javax/script/Compilable.compile(Ljava/lang/String;)Ljavax/script/CompiledScript;:0

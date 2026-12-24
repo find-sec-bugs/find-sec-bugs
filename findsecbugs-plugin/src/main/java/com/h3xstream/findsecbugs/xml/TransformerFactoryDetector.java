@@ -73,7 +73,7 @@ public class TransformerFactoryDetector extends OpcodeStackDetector {
         if (seen == Const.INVOKESTATIC &&
                 (fullClassName.equals("javax/xml/transform/TransformerFactory") ||
                 fullClassName.equals("javax/xml/transform/sax/SAXTransformerFactory"))
-                && method.equals("newInstance")) {
+                && (method.equals("newInstance") || method.equals("newDefaultInstance"))) {
             ClassContext classCtx = getClassContext();
             ConstantPoolGen cpg = classCtx.getConstantPoolGen();
             CFG cfg;

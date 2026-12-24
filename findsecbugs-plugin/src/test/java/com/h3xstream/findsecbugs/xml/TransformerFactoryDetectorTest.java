@@ -134,6 +134,37 @@ public class TransformerFactoryDetectorTest extends BaseDetectorTest {
 
 
     @Test
+    public void detectXxe_TransformerFactoryNewDefaultInstance() throws Exception {
+        //Locate test code
+        String[] files = {
+                getClassFilePath("testcode/xxe/transformerfactory/TransformerFactoryDefaultInstance")
+        };
+
+        //Run the analysis
+        EasyBugReporter reporter = spy(new SecurityReporter());
+        analyze(files, reporter);
+
+        //Assertions
+        for (String bugType : Arrays.asList("XXE_DTD_TRANSFORM_FACTORY", "XXE_XSLT_TRANSFORM_FACTORY")) {
+            verify(reporter).doReportBug(
+                    bugDefinition()
+                            .bugType(bugType)
+                            .inClass("TransformerFactoryDefaultInstance").inMethod("parseXMLVulnerable")
+                            .build()
+            );
+
+            for (String safeMethod : Arrays.asList("parseXMLSafeAttributes", "parseXMLSafeSecureProcessing")) {
+                verify(reporter, never()).doReportBug(
+                        bugDefinition()
+                                .bugType(bugType)
+                                .inClass("TransformerFactoryDefaultInstance").inMethod(safeMethod)
+                                .build()
+                );
+            }
+        }
+    }
+
+    @Test
     public void detectVariation_SaxTransformerFactory() throws Exception {
         //Locate test code
         String[] files = {

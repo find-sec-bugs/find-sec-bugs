@@ -106,8 +106,9 @@ public class OverlyPermissiveFilePermissionDetector implements Detector {
 
 
                     LDC loadConst = ByteCode.getPrevInstruction(location.getHandle(), LDC.class);
-                    if(loadConst != null) {
-                        String permissionString = (String) loadConst.getValue(cpg);
+                    Object constant = loadConst != null ? loadConst.getValue(cpg) : null;
+                    if(constant instanceof String) { //The previous LDC can also load a class or a number
+                        String permissionString = (String) constant;
                         if (!permissionString.endsWith("---")) {
                             JavaClass clz = classContext.getJavaClass();
                             bugReporter.reportBug(new BugInstance(this, OVERLY_PERMISSIVE_FILE_PERMISSION, Priorities.NORMAL_PRIORITY) //

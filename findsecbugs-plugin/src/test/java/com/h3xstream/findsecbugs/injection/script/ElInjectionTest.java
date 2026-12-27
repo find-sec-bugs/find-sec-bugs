@@ -130,4 +130,102 @@ public class ElInjectionTest extends BaseDetectorTest {
                         .build()
         );
     }
+
+    @Test
+    public void detectInjectionElProcessor() throws Exception {
+        //Locate test code
+        String[] files = {
+                getClassFilePath("testcode/script/ElProcessorSample")
+        };
+
+        //Run the analysis
+        EasyBugReporter reporter = spy(new SecurityReporter());
+        analyze(files, reporter);
+
+        //Control: ExpressionFactory sink already covered by el.txt
+        verify(reporter).doReportBug(
+                bugDefinition()
+                        .bugType("EL_INJECTION")
+                        .inClass("ElProcessorSample")
+                        .inMethod("unsafeControlFactory")
+                        .build()
+        );
+
+        for (String method : Arrays.asList("unsafeEval", "unsafeGetValue", "unsafeSetValue", "unsafeSetVariable")) {
+            verify(reporter).doReportBug(
+                    bugDefinition()
+                            .bugType("EL_INJECTION")
+                            .inClass("ElProcessorSample")
+                            .inMethod(method)
+                            .build()
+            );
+        }
+
+        for (String method : Arrays.asList("safeEval", "safeGetValue", "safeSetValue", "safeSetVariable")) {
+            verify(reporter,never()).doReportBug(
+                    bugDefinition()
+                            .bugType("EL_INJECTION")
+                            .inClass("ElProcessorSample")
+                            .inMethod(method)
+                            .build()
+            );
+        }
+
+        //Only 5 instances in the sample class
+        verify(reporter,times(5)).doReportBug(
+                bugDefinition()
+                        .bugType("EL_INJECTION")
+                        .inClass("ElProcessorSample")
+                        .build()
+        );
+    }
+
+    @Test
+    public void detectInjectionJakartaElProcessor() throws Exception {
+        //Locate test code
+        String[] files = {
+                getClassFilePath("testcode/script/JakartaElProcessorSample")
+        };
+
+        //Run the analysis
+        EasyBugReporter reporter = spy(new SecurityReporter());
+        analyze(files, reporter);
+
+        //Control: ExpressionFactory sink already covered by el.txt
+        verify(reporter).doReportBug(
+                bugDefinition()
+                        .bugType("EL_INJECTION")
+                        .inClass("JakartaElProcessorSample")
+                        .inMethod("unsafeControlFactory")
+                        .build()
+        );
+
+        for (String method : Arrays.asList("unsafeEval", "unsafeGetValue", "unsafeSetValue", "unsafeSetVariable")) {
+            verify(reporter).doReportBug(
+                    bugDefinition()
+                            .bugType("EL_INJECTION")
+                            .inClass("JakartaElProcessorSample")
+                            .inMethod(method)
+                            .build()
+            );
+        }
+
+        for (String method : Arrays.asList("safeEval", "safeGetValue", "safeSetValue", "safeSetVariable")) {
+            verify(reporter,never()).doReportBug(
+                    bugDefinition()
+                            .bugType("EL_INJECTION")
+                            .inClass("JakartaElProcessorSample")
+                            .inMethod(method)
+                            .build()
+            );
+        }
+
+        //Only 5 instances in the sample class
+        verify(reporter,times(5)).doReportBug(
+                bugDefinition()
+                        .bugType("EL_INJECTION")
+                        .inClass("JakartaElProcessorSample")
+                        .build()
+        );
+    }
 }

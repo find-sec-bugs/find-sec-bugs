@@ -94,10 +94,10 @@ public class XxeDetector extends OpcodeStackDetector {
                     && getClassConstantOperand().equals("javax/xml/parsers/DocumentBuilder")
                   && method.equals("parse"))
                 || (seen == Const.INVOKEINTERFACE
-                && getClassConstantOperand().equals("javax/xml/xpath/XPathExpression")
-                && method.equals("evaluate")
-                && (sig.equals("(Lorg/xml/sax/InputSource;Ljavax/xml/namespace/QName;)Ljava/lang/Object;")
-                    || sig.equals("(Lorg/xml/sax/InputSource;)Ljava/lang/String;"))
+                && (fullClassName.equals("javax/xml/xpath/XPathExpression")
+                    || fullClassName.equals("javax/xml/xpath/XPath"))
+                && (method.equals("evaluate") || method.equals("evaluateExpression"))
+                && sig.contains("Lorg/xml/sax/InputSource;")
                     )
                 ) {
             JavaClass javaClass = getThisClass();
@@ -185,7 +185,8 @@ public class XxeDetector extends OpcodeStackDetector {
                         .addClass(this).addMethod(this).addSourceLine(this)
                         .addString(simpleClassName + "." + method + "(...)"));
             }
-            else if(fullClassName.equals("javax/xml/xpath/XPathExpression")) {
+            else if(fullClassName.equals("javax/xml/xpath/XPathExpression")
+                    || fullClassName.equals("javax/xml/xpath/XPath")) {
                 bugReporter.reportBug(new BugInstance(this, XXE_XPATH_TYPE, Priorities.NORMAL_PRIORITY) //
                         .addClass(this).addMethod(this).addSourceLine(this)
                         .addString(simpleClassName + "." + method + "(...)"));

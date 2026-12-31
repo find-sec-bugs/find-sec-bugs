@@ -22,6 +22,8 @@ import com.h3xstream.findbugs.test.EasyBugReporter;
 import com.h3xstream.findsecbugs.FindSecBugsGlobalConfig;
 import org.testng.annotations.Test;
 
+import java.util.Arrays;
+
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
@@ -86,6 +88,35 @@ public class XxeDetectorXPathExpressionTest extends BaseDetectorTest {
     }
 
 
+
+    @Test
+    public void detectXxeVulnerabilityXPathInputSource() throws Exception {
+        //Locate test code
+        String[] files = {
+                getClassFilePath("testcode/xxe/xpathexpression/XPathInputSource")
+        };
+
+        //Run the analysis
+        EasyBugReporter reporter = spy(new BaseDetectorTest.SecurityReporter());
+        analyze(files, reporter);
+
+        for (Integer line : Arrays.asList(14, 15, 16, 17, 20, 21)) {
+            verify(reporter).doReportBug(
+                    bugDefinition()
+                            .bugType("XXE_XPATH")
+                            .inClass("XPathInputSource").inMethod("unsafe").atLine(line)
+                            .build()
+            );
+        }
+
+        //The XML is already parsed
+        verify(reporter, never()).doReportBug(
+                bugDefinition()
+                        .bugType("XXE_XPATH")
+                        .inClass("XPathInputSource").inMethod("safe")
+                        .build()
+        );
+    }
 
     @Test
     public void avoidFPXxeVulnerabilityXPath() throws Exception {
